@@ -1,0 +1,19 @@
+FROM node:24-alpine
+
+
+RUN apk add curl
+
+WORKDIR /Inspectra/frontend
+
+RUN npm install -g pnpm@10.26.2
+
+COPY package.json .
+COPY pnpm-lock.yaml .
+
+RUN pnpm config set minimum-release-age 0
+RUN pnpm install --frozen-lockfile
+
+
+COPY . .
+
+CMD ["pnpm", "run", "dev"]
