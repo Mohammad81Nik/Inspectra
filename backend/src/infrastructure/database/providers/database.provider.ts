@@ -2,6 +2,7 @@ import { Provider } from '@nestjs/common';
 import { Injectables } from 'src/constants/enums';
 import env from 'src/infrastructure/env';
 import { DataSource } from 'typeorm';
+import { Log } from '../entities/log.entity';
 
 export const typeormProvider: Provider[] = [
   {
@@ -14,7 +15,7 @@ export const typeormProvider: Provider[] = [
         username: env.DATABASE_USERNAME,
         password: env.DATABASE_PASSWORD,
         database: env.DATABASE_NAME,
-        entities: [],
+        entities: [Log],
         synchronize: env.NODE_ENV === 'development',
       });
 
