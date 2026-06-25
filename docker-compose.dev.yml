@@ -55,7 +55,7 @@ services:
       - /Inspectra/backend/node_modules
 
   db:
-    image: mysql:8.0
+    image: mysql:9.5.0
     container_name: inspectra-database
     env_file:
       - .env
