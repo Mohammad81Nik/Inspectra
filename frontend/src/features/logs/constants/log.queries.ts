@@ -5,6 +5,9 @@ import type { SearchParamsDto } from "../schemas";
 export const logQueries = {
   findAll: (searchParams?: SearchParamsDto) =>
     queryOptions({
+      refetchIntervalInBackground: true, // Keep polling when tab is inactive
+      staleTime: 0,
+      refetchInterval: 1000, 
       queryKey: ["logs", "list", searchParams],
       queryFn: () => logServices.findAll(searchParams),
     }),

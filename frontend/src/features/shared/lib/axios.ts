@@ -1,8 +1,8 @@
 import axios from "axios";
-import env from "../utils/env";
+import { getBaseURL } from "../utils/getBaseURL";
 
 const axiosInstance = axios.create({
-  baseURL: env.API_URL,
+  baseURL: getBaseURL(),
 });
 
 // axiosInstance.interceptors.request.use(
