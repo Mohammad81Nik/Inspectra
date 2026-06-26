@@ -7,7 +7,7 @@ export const logQueries = {
     queryOptions({
       refetchIntervalInBackground: true, // Keep polling when tab is inactive
       staleTime: 0,
-      refetchInterval: 1000, 
+      refetchInterval: 5000, 
       queryKey: ["logs", "list", searchParams],
       queryFn: () => logServices.findAll(searchParams),
     }),

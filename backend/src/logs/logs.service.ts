@@ -20,6 +20,9 @@ export class LogsService {
           level,
         }),
       },
+      order: {
+        created_at: "ASC"
+      }
     });
 
     return logs;
