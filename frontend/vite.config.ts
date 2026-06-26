@@ -14,8 +14,8 @@ const config = defineConfig({
     watch: {
       usePolling: true,
       interval: 100,
-    },  
-    port: env.FRONTEND_PORT,
+    },
+    port: env.VITE_FRONTEND_PORT,
   },
   plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
 });

@@ -14,6 +14,7 @@ export type LogLevelDto = (typeof LogLevel)[keyof typeof LogLevel];
 export const Injectables = {
   DATA_SOURCE: 'DATA_SOURCE',
   LOG_REPOSITORY: 'LOG_REPOSITORY',
+  SNAPSHOT_REPOSITORY: "SNAPSHOT_REPOSITORY"
 } as const;
 
 export const InjectableValues = Object.values(Injectables);
