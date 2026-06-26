@@ -4,6 +4,10 @@ import env from './infrastructure/env';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  await app.listen(env.BACKEND_PORT ?? 3000);
+
+  app.enableCors({
+    origin: '*',
+  });
+  await app.listen(env.BACKEND_PORT ?? 3000, "0.0.0.0");
 }
 bootstrap();
