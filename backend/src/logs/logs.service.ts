@@ -21,8 +21,8 @@ export class LogsService {
         }),
       },
       order: {
-        created_at: "ASC"
-      }
+        created_at: 'ASC',
+      },
     });
 
     return logs;
@@ -31,8 +31,14 @@ export class LogsService {
   async findOne() {}
 
   async create(createLogDto: CreateLogDto) {
-    const log = await this.logRepository.save(createLogDto)
+    const log = await this.logRepository.save(createLogDto);
 
-    return log
+    return log;
+  }
+
+  async clearAll() {
+    await this.logRepository.deleteAll();
+
+    return { deleted: true };
   }
 }

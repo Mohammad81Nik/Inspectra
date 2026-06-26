@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common';
 import { transformer } from 'src/utils/transformer';
 import { LogsService } from './logs.service';
 import { ZodValidationPipe } from 'src/pipes/zod.pipe';
@@ -25,5 +25,10 @@ export class LogsController {
     @Body(new ZodValidationPipe(createLogSchema)) createLogDto: CreateLogDto,
   ) {
     return transformer(await this.logsService.create(createLogDto));
+  }
+
+  @Delete('/clear')
+  async clearAll() {
+    return transformer(await this.logsService.clearAll());
   }
 }

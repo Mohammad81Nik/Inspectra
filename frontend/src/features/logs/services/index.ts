@@ -10,9 +10,18 @@ export const logServices = {
         params: searchParams,
       });
 
-      console.log(response.data);
-
       return response.data;
+    } catch (err) {
+      throw err;
+    }
+  },
+  async clear() {
+    try {
+      const response = await axiosInstance.delete<IApiResponse<{ deleted: boolean }>>(
+        "/logs/clear",
+      );
+
+      return response.data
     } catch (err) {
       throw err;
     }

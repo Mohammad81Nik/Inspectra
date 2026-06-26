@@ -1,15 +1,26 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Terminal } from "xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import "xterm/css/xterm.css";
-import { useFindAllSuspense } from "../../hooks/useLogQueries";
+import { useClear, useFindAllSuspense } from "../../hooks/useLogQueries";
+import Button from "@mui/material/Button";
+import { useQueryClient } from "@tanstack/react-query";
+import { logQueries } from "../../constants/log.queries";
+import { SnackbarProvider, useSnackbar } from "notistack";
 
 export default function ListPageComponent() {
   const { data, isRefetching } = useFindAllSuspense();
 
+  const { enqueueSnackbar } = useSnackbar();
+
+  const queryClient = useQueryClient();
+
+  const { mutate, isPending } = useClear();
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const terminalRef = useRef<Terminal | null>(null);
   const fitAddonRef = useRef<FitAddon | null>(null);
+  const lastIdRef = useRef<string | null>(null);
 
   // --- init terminal once ---
   useEffect(() => {
@@ -42,8 +53,6 @@ export default function ListPageComponent() {
     };
   }, []);
 
-  const lastIdRef = useRef<string | null>(null);
-
   useEffect(() => {
     const term = terminalRef.current;
     if (!term || !data.data.length) return;
@@ -72,6 +81,20 @@ export default function ListPageComponent() {
     term.scrollToBottom();
   }, [data.data, isRefetching]);
 
+  const onClear = useCallback(() => {
+    mutate(undefined, {
+      onSuccess: (data) => {
+        enqueueSnackbar({ message: data.message, variant: "success" });
+
+        queryClient.invalidateQueries(logQueries.findAll({}));
+
+        const term = terminalRef.current;
+
+        term?.clear();
+      },
+    });
+  }, [terminalRef, queryClient]);
+
   return (
     <div className="h-full w-full p-8">
       <div
@@ -84,6 +107,16 @@ export default function ListPageComponent() {
           overflow: "hidden",
         }}
       />
+
+      <Button
+        variant="contained"
+        color="error"
+        loading={isPending}
+        disabled={isPending}
+        onClick={onClear}
+      >
+        Clear logs
+      </Button>
     </div>
   );
 }

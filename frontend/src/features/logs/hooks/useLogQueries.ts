@@ -1,4 +1,4 @@
-import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { logQueries } from "../constants/log.queries";
 import { useSearch } from "@tanstack/react-router";
 
@@ -10,4 +10,8 @@ export function useFindAll() {
 export function useFindAllSuspense() {
   const search = useSearch({ from: "/logs/" });
   return useSuspenseQuery(logQueries.findAll(search));
+}
+
+export function useClear() {
+  return useMutation(logQueries.clear());
 }
